@@ -1,4 +1,4 @@
-.vscode/
+# .vscode/
 .idea/
 .DS_Store
 .run/
@@ -19,7 +19,7 @@ test-results
 node_modules/
 .kube/
 ./test/cmp/*.sock
-.envrc.remote
+# .envrc.remote
 .mirrord/
 .*.swp
 rerunreport.txt

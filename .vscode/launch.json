@@ -1,0 +1,105 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "api-server",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd",
+      "buildFlags": "-ldflags=-compressdwarf=false",
+      "args": [
+        "--loglevel", "debug",
+        "--redis", "localhost:6379",
+        "--repo-server", "localhost:8081",
+        "--dex-server", "http://localhost:5556",
+        "--port", "8080",
+        "--insecure",
+        "--disable-auth"
+      ],
+      "envFile": "${workspaceFolder}/.vscode/debug-env/api-server.env"
+    },
+    {
+      "name": "controller",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd",
+      "buildFlags": "-ldflags=-compressdwarf=false",
+      "args": [
+        "--loglevel", "debug",
+        "--redis", "localhost:6379",
+        "--repo-server", "localhost:8081",
+        "--commit-server", "localhost:8086"
+      ],
+      "envFile": "${workspaceFolder}/.vscode/debug-env/controller.env"
+    },
+    {
+      "name": "repo-server",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd",
+      "buildFlags": "-ldflags=-compressdwarf=false",
+      "args": [
+        "--loglevel", "debug",
+        "--port", "8081",
+        "--redis", "localhost:6379"
+      ],
+      "envFile": "${workspaceFolder}/.vscode/debug-env/repo-server.env"
+    },
+    {
+      "name": "applicationset-controller",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd",
+      "buildFlags": "-ldflags=-compressdwarf=false",
+      "args": [
+        "--loglevel", "debug",
+        "--metrics-addr", "localhost:12345",
+        "--probe-addr", "localhost:12346",
+        "--argocd-repo-server", "localhost:8081"
+      ],
+      "envFile": "${workspaceFolder}/.vscode/debug-env/applicationset-controller.env"
+    },
+    {
+      "name": "notification",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd",
+      "buildFlags": "-ldflags=-compressdwarf=false -mod=mod",
+      "args": [
+        "--loglevel", "debug"
+      ],
+      "envFile": "${workspaceFolder}/.vscode/debug-env/notification.env"
+    },
+    {
+      "name": "commit-server",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd",
+      "buildFlags": "-ldflags=-compressdwarf=false",
+      "args": [
+        "--loglevel", "debug",
+        "--port", "8086"
+      ],
+      "envFile": "${workspaceFolder}/.vscode/debug-env/commit-server.env"
+    },
+    {
+      "name": "cmp-server",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd",
+      "buildFlags": "-ldflags=-compressdwarf=false",
+      "args": [
+        "--config-dir-path", "./test/cmp",
+        "--loglevel", "debug"
+      ],
+      "envFile": "${workspaceFolder}/.vscode/debug-env/cmp-server.env"
+    }
+  ]
+}

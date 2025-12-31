@@ -358,3 +358,5 @@ replace (
 )
 
 replace github.com/argoproj/gitops-engine => ./gitops-engine
+
+replace github.com/argoproj/notifications-engine => ../notifications-engine
